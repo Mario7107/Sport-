@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SportM+</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">SportM+</div>
+      <div class="header-meta">
+        <span id="api-status-pill" class="api-status-pill"></span>
+        <button type="button" id="refresh-api-btn" class="api-refresh-btn"></button>
+        <div class="datetime-pill" id="live-datetime"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <button type="button" id="back-btn" class="back-btn hidden">← Indietro</button>
+
+    <!-- Vista elenco campionati -->
+    <section id="leagues-view">
+      <h1 id="leagues-title" class="section-title">Campionati</h1>
+      <div id="leagues-grid" class="leagues-grid"></div>
+    </section>
+
+    <!-- Vista dettaglio campionato / live / preferiti / profilo -->
+    <section id="league-detail-view" class="hidden">
+      <div class="detail-header">
+        <div>
+          <h1 id="league-name" class="section-title"></h1>
+          <span id="league-season" class="season-badge"></span>
+        </div>
+        <button type="button" id="open-standings-btn" class="secondary-btn hidden">Classifica</button>
+      </div>
+
+      <div id="league-controls" class="league-filters-bar hidden">
+        <div class="league-filters-row">
+          <input
+            type="search"
+            id="team-search-input"
+            class="team-search-input"
+            autocomplete="off"
+          />
+          <button type="button" id="toggle-all-dates-btn" class="clear-favs-btn"></button>
+        </div>
+        <div id="status-filter-group" class="subtabs-bar" style="margin-bottom:0;">
+          <button type="button" class="subtab-btn active" data-status-filter="all" id="filter-status-all"></button>
+          <button type="button" class="subtab-btn" data-status-filter="scheduled" id="filter-status-scheduled"></button>
+          <button type="button" class="subtab-btn" data-status-filter="finished" id="filter-status-finished"></button>
+        </div>
+      </div>
+
+      <div id="fixtures-list" class="fixtures-list"></div>
+    </section>
+
+    <!-- Vista classifica, marcatori, calendario, risultati -->
+    <section id="standings-view" class="hidden">
+      <h1 id="standings-title" class="section-title"></h1>
+      <div id="standings-tabs" class="subtabs-bar"></div>
+      <div id="standings-screen-content"></div>
+    </section>
+  </main>
+
+  <!-- Scheda dettagli partita -->
+  <div id="match-detail-modal" class="match-detail-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div id="match-detail-content" class="match-detail-panel"></div>
+  </div>
+
+  <!-- Barra di navigazione inferiore -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" data-tab="all" id="nav-all">Tutte</button>
+    <button type="button" class="nav-btn" data-tab="live" id="nav-live">Live</button>
+    <button type="button" class="nav-btn" data-tab="favorites" id="nav-favorites">Preferiti</button>
+    <button type="button" class="nav-btn" data-tab="profile" id="nav-profile">Profilo</button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>

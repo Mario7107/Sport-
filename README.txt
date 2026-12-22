@@ -1,0 +1,1 @@
+SportM+ static website. Upload index.html, style.css and script.js to the root of your GitHub repository. The API key is currently a placeholder; the app will use sample data until configured. Do not publish private API keys in client-side JavaScript.
